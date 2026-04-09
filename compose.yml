@@ -1,0 +1,18 @@
+version: "3.8"
+services:
+  app:
+   build:
+    context: .
+    container_name: express-backend
+   ports:
+    - '3000:3000'
+   env:
+    DB_URL = "db-service:5432"
+
+  db-service:
+   image: postgres:15-alpine
+   env:
+    POSTGRES_USER = "postgres"
+    POSTGRES_PASSWORD = "test-password-change"
+    POSTGRES_DATABASE = "postgres"
+   
